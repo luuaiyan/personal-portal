@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=6" />
+  <link rel="stylesheet" href="/assets/vendor/tailwind.min.css?v=6" />
+  <link rel="stylesheet" href="/assets/css/theme.css?v=6" />
+  <title>管理员登录 - Personal Portal</title>
+</head>
+<body class="min-h-screen flex flex-col">
+  <div id="customBgLayer"></div>
+  <div id="customBgOverlay"></div>
+  <div class="ambient-glow"></div>
+  <div id="toastContainer" class="toast-container"></div>
+
+  <div id="navbarRoot"></div>
+
+  <main class="flex-1 flex items-center justify-center p-4 relative z-10">
+    <div class="glass-panel w-full" style="max-width:380px;padding:28px;">
+      <div class="flex flex-col items-center mb-5">
+        <img src="/favicon.svg?v=6" alt="Logo" class="w-10 h-10 mb-2" />
+        <h1 class="text-lg font-bold">管理员登录</h1>
+      </div>
+      <form id="loginForm" class="space-y-3">
+        <input id="username" name="username" type="text" autocomplete="username" required placeholder="用户名" class="field-input" />
+        <input id="password" name="password" type="password" autocomplete="current-password" required placeholder="密码" class="field-input" />
+        <button type="submit" class="btn-primary w-full" style="padding:10px;">进入控制面板</button>
+      </form>
+    </div>
+  </main>
+
+  <footer class="portal-footer">
+    &copy; 2026 Personal Portal <span style="margin:0 6px;opacity:.45">|</span> Powered by <a href="mailto:allen@luxiyue.com" title="联系 Allen">Allen</a>
+  </footer>
+  <script type="module" src="/assets/js/pages/login.js?v=6"></script>
+</body>
+</html>

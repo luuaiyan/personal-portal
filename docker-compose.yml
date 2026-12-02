@@ -1,0 +1,13 @@
+services:
+  portal:
+    build: .
+    container_name: personal-portal
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3000:3000"
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+      - ./assets/uploads:/app/assets/uploads
+      - ./assets/vendor:/app/assets/vendor

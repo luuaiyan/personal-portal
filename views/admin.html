@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=6" />
+  <link rel="stylesheet" href="/assets/vendor/tailwind.min.css?v=6" />
+  <link rel="stylesheet" href="/assets/css/theme.css?v=6" />
+  <title>管理后台 - Personal Portal</title>
+</head>
+<body class="min-h-screen flex flex-col">
+  <div id="customBgLayer"></div>
+  <div id="customBgOverlay"></div>
+  <div class="ambient-glow"></div>
+  <div id="toastContainer" class="toast-container"></div>
+
+  <div id="navbarRoot"></div>
+
+  <main class="flex-1 portal-container relative z-10 space-y-5" style="padding-top:22px;padding-bottom:48px;">
+    <!-- 后台功能子项切换栏 -->
+    <div class="admin-tabs">
+      <button type="button" class="admin-tab-btn active" data-tab="pane-links">导航与目录管理</button>
+      <button type="button" class="admin-tab-btn" data-tab="pane-settings">外观背景与 GitHub 配置</button>
+    </div>
+
+    <!-- 子项一：导航与目录分支树管理（全部页面内直接操作，无浏览器原生弹窗） -->
+    <div id="pane-links" class="admin-tab-pane">
+      <section class="glass-panel">
+        <div class="flex items-center justify-between gap-3 mb-4" style="flex-wrap:wrap;">
+          <div class="flex items-center gap-2.5">
+            <h2 class="text-base font-bold">导航链接管理</h2>
+            <span class="path-pill text-xs opacity-85" id="currentScopeLabel">全部书签</span>
+          </div>
+
+          <div class="flex items-center gap-2" style="flex-wrap:wrap;">
+            <input id="linkFilterInput" type="text" placeholder="搜索书签名称或网址..." class="field-input" style="width:190px;padding:6px 11px;font-size:13px;" />
+            <button type="button" id="addLinkBtn" class="btn-primary">+ 添加书签</button>
+          </div>
+        </div>
+
+        <!-- 左树右表分栏布局 -->
+        <div class="admin-split-layout">
+          <!-- 左侧：内置行内可编辑目录分支树 -->
+          <aside class="tree-sidebar-box">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold opacity-75">目录分支树</span>
+              <button type="button" id="inlineAddCatBtn" class="btn-soft" style="padding:4px 9px;font-size:12px;" title="在下方新增一级目录">+ 一级目录</button>
+            </div>
+            <div id="dirTreeSidebar"></div>
+          </aside>
+
+          <!-- 右侧：书签列表 -->
+          <div class="overflow-x-auto">
+            <table class="admin-table" style="min-width:600px;">
+              <thead>
+                <tr>
+                  <th style="width:30px"></th>
+                  <th>名称</th>
+                  <th>所属目录（一级 / 二级）</th>
+                  <th>网址</th>
+                  <th class="text-center">公开</th>
+                  <th class="text-right">操作</th>
+                </tr>
+              </thead>
+              <tbody id="adminLinksBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 子项二：外观背景与 GitHub 设置 -->
+    <div id="pane-settings" class="admin-tab-pane hidden">
+      <form id="settingsForm" class="admin-grid-2">
+        <section class="glass-panel space-y-4">
+          <h2 class="text-base font-bold">界面背景与排版设置</h2>
+
+          <div class="admin-grid-2">
+            <div>
+              <label class="field-label">站点标题</label>
+              <input id="setSiteTitle" type="text" class="field-input" />
+            </div>
+            <div>
+              <label class="field-label">子分组展示方式</label>
+              <select id="setLayoutMode" class="field-select">
+                <option value="columns">按列展示（每组一列，复刻经典书签墙）</option>
+                <option value="rows">按行展示（每组一行，4列透明卡片）</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="field-label">自定义背景图（上传至 assets/uploads/backgrounds/，留空使用默认暗夜光晕）</label>
+            <div class="flex gap-2">
+              <input id="setBgUrl" type="text" placeholder="/assets/uploads/backgrounds/bg-xxx.jpg" class="field-input flex-1 min-w-0" />
+              <input id="bgFileInput" type="file" accept="image/*" class="hidden" />
+              <button type="button" id="uploadBgBtn" class="btn-soft shrink-0">上传背景</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="field-label">已上传背景图（点击即刻预览）</div>
+            <div id="uploadsGallery" class="gallery-grid"></div>
+          </div>
+
+          <div class="admin-grid-3">
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span>背景模糊</span><span id="valBgBlur" class="num-font">6px</span>
+              </div>
+              <input id="setBgBlur" type="range" min="0" max="30" step="1" class="w-full" />
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span>遮罩浓度</span><span id="valBgOverlay" class="num-font">0.45</span>
+              </div>
+              <input id="setBgOverlay" type="range" min="0" max="0.90" step="0.05" class="w-full" />
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span>面板透明度</span><span id="valCardOpacity" class="num-font">0.40</span>
+              </div>
+              <input id="setCardOpacity" type="range" min="0.05" max="0.90" step="0.03" class="w-full" />
+            </div>
+          </div>
+        </section>
+
+        <section class="glass-panel flex flex-col justify-between space-y-4">
+          <div class="space-y-4">
+            <h2 class="text-base font-bold">GitHub Star 动态配置</h2>
+            <div>
+              <label class="field-label">GitHub 用户名（留空则隐藏该模块）</label>
+              <input id="setGhUser" type="text" placeholder="例如：octocat" class="field-input" />
+            </div>
+            <div class="admin-grid-2 items-center">
+              <div>
+                <label class="field-label">展示数量 (1-20)</label>
+                <input id="setGhLimit" type="number" min="1" max="20" value="6" class="field-input num-font" />
+              </div>
+              <label class="flex items-center gap-2 text-xs cursor-pointer mt-4">
+                <input id="setGhPublic" type="checkbox" />
+                <span>对未登录访客公开展示</span>
+              </label>
+            </div>
+            <div id="ghTokenBadge" class="text-xs"></div>
+          </div>
+
+          <button type="submit" class="btn-primary w-full" style="padding:10px;">保存全局配置</button>
+        </section>
+      </form>
+    </div>
+  </main>
+
+  <!-- 弹窗 1：添加 / 编辑书签（级联选择 + 行内快捷新建目录） -->
+  <div id="linkModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="modalTitle" class="text-base font-bold">添加导航书签</h3>
+        <button type="button" id="closeModalBtn" class="btn-soft" style="padding:5px 8px">✕</button>
+      </div>
+      <form id="linkForm" class="space-y-3">
+        <div>
+          <label class="field-label">网页名称 *</label>
+          <input id="linkTitle" type="text" required class="field-input" />
+        </div>
+
+        <div class="admin-grid-2">
+          <div>
+            <label class="field-label">选择一级目录 *</label>
+            <div class="flex gap-1.5">
+              <select id="linkCategorySelect" class="field-select flex-1 min-w-0"></select>
+              <button type="button" id="modalAddCatToggle" class="btn-soft shrink-0" style="padding:0 10px;" title="新建一级目录">+</button>
+            </div>
+            <div id="modalInlineCatBox" class="inline-mini-create hidden mt-1.5">
+              <input id="modalInlineCatInput" type="text" placeholder="输入一级目录名..." class="inline-tree-input" />
+              <button type="button" id="modalInlineCatSave" class="inline-act-ok" title="保存">✓</button>
+              <button type="button" id="modalInlineCatCancel" class="inline-act-cancel" title="取消">✕</button>
+            </div>
+          </div>
+          <div>
+            <label class="field-label">选择二级目录 *</label>
+            <div class="flex gap-1.5">
+              <select id="linkSubgroupSelect" class="field-select flex-1 min-w-0"></select>
+              <button type="button" id="modalAddSubToggle" class="btn-soft shrink-0" style="padding:0 10px;" title="新建二级目录">+</button>
+            </div>
+            <div id="modalInlineSubBox" class="inline-mini-create hidden mt-1.5">
+              <input id="modalInlineSubInput" type="text" placeholder="输入二级目录名..." class="inline-tree-input" />
+              <button type="button" id="modalInlineSubSave" class="inline-act-ok" title="保存">✓</button>
+              <button type="button" id="modalInlineSubCancel" class="inline-act-cancel" title="取消">✕</button>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label class="field-label">网页地址 (URL) *</label>
+          <input id="linkUrl" type="url" required placeholder="https://example.com" class="field-input" />
+        </div>
+        <div>
+          <label class="field-label">网页图标（上传图标、内置图标名如 github/cloud/server，留空自动缓存 Favicon）</label>
+          <div class="flex gap-2">
+            <input id="linkIcon" type="text" placeholder="留空自动抓取，或点击右侧上传" class="field-input flex-1 min-w-0" />
+            <input id="iconFileInput" type="file" accept="image/*" class="hidden" />
+            <button type="button" id="uploadIconBtn" class="btn-soft shrink-0">上传图标</button>
+          </div>
+        </div>
+        <div>
+          <label class="field-label">简短描述</label>
+          <input id="linkDesc" type="text" placeholder="可选，留空显示域名" class="field-input" />
+        </div>
+        <label class="flex items-center gap-2 text-xs cursor-pointer">
+          <input id="linkPublic" type="checkbox" checked />
+          <span>公开展示（取消勾选则仅管理员登录后可见）</span>
+        </label>
+        <div class="flex justify-end gap-2 mt-4">
+          <button type="button" id="cancelModalBtn" class="btn-soft">取消</button>
+          <button type="submit" class="btn-primary">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 弹窗 2：页面内嵌删除确认框（替代浏览器原生 confirm，手机端完美支持） -->
+  <div id="confirmModal" class="modal-backdrop hidden">
+    <div class="modal-box" style="max-width:400px;">
+      <h3 id="confirmTitle" class="text-base font-bold mb-2">确认删除</h3>
+      <p id="confirmMessage" class="text-sm opacity-85 mb-3"></p>
+      <div id="confirmWarning" class="confirm-warn-box hidden mb-4"></div>
+      <div class="flex justify-end gap-2 mt-4">
+        <button type="button" id="confirmCancelBtn" class="btn-soft">取消</button>
+        <button type="button" id="confirmOkBtn" class="btn-danger-solid">确认删除</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="portal-footer">
+    &copy; 2026 Personal Portal <span style="margin:0 6px;opacity:.45">|</span> Powered by <a href="mailto:allen@luxiyue.com" title="联系 Allen">Allen</a>
+  </footer>
+  <script type="module" src="/assets/js/pages/admin.js?v=6"></script>
+</body>
+</html>

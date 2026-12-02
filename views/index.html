@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=6" />
+  <link rel="stylesheet" href="/assets/vendor/tailwind.min.css?v=6" />
+  <link rel="stylesheet" href="/assets/css/theme.css?v=6" />
+  <title>Personal Portal</title>
+</head>
+<body class="min-h-screen flex flex-col">
+  <div id="customBgLayer"></div>
+  <div id="customBgOverlay"></div>
+  <div class="ambient-glow"></div>
+  <div id="toastContainer" class="toast-container"></div>
+
+  <div id="navbarRoot"></div>
+
+  <main class="flex-1 portal-container relative z-10" style="padding-top:26px;padding-bottom:44px;">
+    <div id="searchRoot"></div>
+    <div id="linksRoot">
+      <div class="glass-panel text-center text-sm opacity-60 py-4">正在加载...</div>
+    </div>
+    <div id="githubRoot" class="hidden"></div>
+  </main>
+
+  <footer class="portal-footer">
+    &copy; 2026 Personal Portal <span style="margin:0 6px;opacity:.45">|</span> Powered by <a href="mailto:allen@luxiyue.com" title="联系 Allen">Allen</a>
+  </footer>
+  <script type="module" src="/assets/js/pages/index.js?v=6"></script>
+</body>
+</html>

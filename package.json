@@ -1,0 +1,19 @@
+{
+  "name": "personal-portal",
+  "version": "6.0.0",
+  "description": "固定暗夜通透玻璃风格个人导航主页（一级/二级目录分支树管理、搜索框左侧引擎下拉切换、访客/管理员双视图、GitHub Star Release 30分钟追踪）",
+  "main": "server/app.js",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node server/app.js",
+    "dev": "node --watch server/app.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.7.0",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "multer": "^2.5.0"
+  }
+}
